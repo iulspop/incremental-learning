@@ -1,0 +1,18 @@
+{
+  "name": "incremental-reading-queue-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check src/popup.js && node --check src/storage.js && node --check src/reader.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "npm run check"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.5"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^5.6.205"
+  }
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Incremental Reading PDF</title>
+    <link rel="stylesheet" href="./reader.css" />
+  </head>
+  <body>
+    <main class="reader-app">
+      <div id="toolbar-hit-area" class="toolbar-hit-area" hidden></div>
+
+      <header id="reader-toolbar" class="reader-toolbar">
+        <div>
+          <p id="document-title" class="document-title">Loading PDF…</p>
+          <p id="document-meta" class="document-meta"></p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="toggle-toolbar" class="button" type="button">Hide bar</button>
+          <button id="toggle-fullscreen" class="button" type="button">Full screen</button>
+          <button id="zoom-out" class="button" type="button">−</button>
+          <button id="zoom-in" class="button" type="button">+</button>
+          <button id="open-original" class="button" type="button">Open original</button>
+        </div>
+      </header>
+
+      <section id="reader-status" class="reader-status">Loading PDF…</section>
+      <section id="pdf-container" class="pdf-container" hidden></section>
+    </main>
+
+    <script type="module" src="./reader.js"></script>
+  </body>
+</html>

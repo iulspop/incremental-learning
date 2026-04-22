@@ -1,0 +1,145 @@
+# Epic 01: Browser Extension Incremental Reading Queue
+
+Epic {
+  id = "EPIC-01"
+  name = "Incremental Reading Queue"
+
+  outcome = "A browser extension that lets the user save pages and later resurfaces them in an interleaved, spaced queue."
+
+  why = [
+    "Prove the smallest useful loop.",
+    "Create a learning control surface inside the browser.",
+    "Delay extracts and cards until queueing works well."
+  ]
+
+  users = [
+    "A self-directed learner reading many articles in the browser.",
+    "A user who wants to save now and revisit later without losing momentum."
+  ]
+
+  success = [
+    "User can click the extension and add the current page in one action.",
+    "User can open the extension later and get one clear next item.",
+    "The queue resurfaces old items instead of becoming a graveyard.",
+    "The extension feels lighter than bookmarks or read-later apps."
+  ]
+
+  scope {
+    in = [
+      "Browser extension popup",
+      "Save current tab",
+      "Local queue storage",
+      "Due scheduling",
+      "Interleaving across saved items",
+      "Open next item",
+      "Snooze item",
+      "Mark item done",
+      "Minimal queue list for visibility"
+    ]
+
+    out = [
+      "Web app",
+      "Accounts and sync",
+      "Text highlighting and extracts",
+      "Flashcards and clozes",
+      "Obsidian integration",
+      "Advanced recommendation algorithms"
+    ]
+  }
+
+  productConstraints {
+    One clear loop: add -> reappear -> act.
+    Popup interaction should be fast and low-friction.
+    Scheduling should be simple and understandable.
+    The system should reward postponement without burying items forever.
+  }
+
+  primaryFlow {
+    step1 = "User clicks extension on an article page."
+    step2 = "Extension shows page title, URL, and Add button."
+    step3 = "User adds page to queue."
+    step4 = "Item is stored with initial due time of now."
+    step5 = "Later, user opens extension and sees the next due item."
+    step6 = "User chooses Open, Snooze, or Done."
+    step7 = "System updates schedule and serves the next item later."
+  }
+
+  userStories = [
+    "As a learner, I want to save the current page instantly so I can keep moving.",
+    "As a learner, I want one next reading item so I do not have to manage a pile manually.",
+    "As a learner, I want to snooze an item safely so postponement does not feel like failure.",
+    "As a learner, I want old items to resurface so saved pages do not disappear forever.",
+    "As a learner, I want variety in the queue so my attention does not get stuck on one topic or site."
+  ]
+
+  dataModel {
+    QueueItem {
+      id
+      url
+      title
+      domain
+      createdAt
+      updatedAt
+      status // queued | done
+      visitCount
+      lastSeenAt
+      nextDueAt
+      snoozeCount
+      priority = "normal"
+    }
+  }
+
+  scheduling {
+    goal = "Prefer due items, mix freshness with resurfacing, keep logic simple."
+
+    defaults = [
+      "New item becomes due immediately.",
+      "Snooze pushes item forward by a short interval.",
+      "Opening an item increases interval modestly.",
+      "Done removes item from active queue."
+    ]
+
+    candidatePolicy = [
+      "Choose among due queued items.",
+      "Prefer items not seen recently.",
+      "Avoid serving the same domain repeatedly when alternatives exist.",
+      "Fallback to the soonest upcoming item if nothing is due."
+    ]
+  }
+
+  ui {
+    popupSections = [
+      "Current page actions",
+      "Next due item",
+      "Queue summary"
+    ]
+
+    actions = [
+      "Add current page",
+      "Open next",
+      "Snooze",
+      "Done"
+    ]
+  }
+
+  acceptanceCriteria = [
+    "From any normal page, the user can add the current tab to the queue from the popup.",
+    "Added items persist across browser restarts.",
+    "The popup shows a next item when queue items exist.",
+    "Snoozing updates due time and keeps the item active.",
+    "Marking done removes the item from active rotation.",
+    "When multiple items are due, selection is interleaved instead of strictly FIFO."
+  ]
+
+  milestones = [
+    "M1: extension shell and popup UI",
+    "M2: save current tab into local storage",
+    "M3: due queue selection and actions",
+    "M4: lightweight queue list and polish"
+  ]
+
+  followOns = [
+    "Epic 02: text extracts from saved pages",
+    "Epic 03: cards and spaced repetition from extracts"
+  ]
+}

@@ -1,0 +1,98 @@
+# Incremental Learning Vision
+
+AppVision {
+  name = "Incremental Learning"
+
+  purpose = "Create a focused learning operating layer for incremental reading, incremental learning, and later incremental writing."
+
+  reality {
+    ideal = [
+      "A dedicated OS you boot into for learning.",
+      "The environment controls attention, tools, inputs, and review.",
+      "Nothing unrelated to learning is available unless explicitly allowed."
+    ]
+
+    secondBest = [
+      "A dedicated browser for learning.",
+      "The browser controls capture, queueing, resurfacing, and context.",
+      "Reading happens inside a constrained environment built for learning."
+    ]
+
+    practicalNow = [
+      "A small browser extension that coordinates existing tools.",
+      "Start with the narrowest useful loop.",
+      "Use the current app ecosystem as a temporary kludge."
+    ]
+  }
+
+  thesis = "Build the learning control layer first, even if it runs on top of other apps."
+
+  principles {
+    simple over complete
+    orchestrate instead of replace
+    focus attention through queues and resurfacing
+    small increments beat big sessions
+    defer safely without losing momentum
+    build toward the ideal OS/browser vision in stages
+  }
+
+  layers {
+    idealLayer = "learning OS"
+    nextLayer = "learning browser"
+    currentLayer = "browser extension + cooperating apps"
+  }
+
+  v1 {
+    scope = "incremental reading queue in a browser extension"
+
+    userFlow = [
+      "Click extension button to add current page to queue.",
+      "Extension stores page metadata and schedules it.",
+      "Extension serves due items from the queue.",
+      "Items are interleaved and resurfaced over time.",
+      "User can open, snooze, or finish an item."
+    ]
+
+    features = [
+      "Add current page",
+      "Show next due item",
+      "Interleave queued reading",
+      "Simple spacing and resurfacing",
+      "Snooze",
+      "Mark done"
+    ]
+
+    nonGoals = [
+      "No full web app yet",
+      "No Obsidian integration yet",
+      "No text extracts yet",
+      "No flashcards yet",
+      "No full spaced repetition system yet"
+    ]
+  }
+
+  later {
+    phase2 = "extract text from saved pages and queue extracts as smaller reading units"
+    phase3 = "link important extracts to memory objects such as cards or clozes"
+    phase4 = "integrate with writing systems such as Obsidian"
+  }
+
+  architectureDirection {
+    now = "browser extension only"
+    later = [
+      "sync layer",
+      "review engine",
+      "learning graph",
+      "remembering graph",
+      "writing graph"
+    ]
+  }
+
+  constraints {
+    Keep the first version extremely small.
+    Optimize for a working loop, not completeness.
+    Preserve the long-term vision while shipping a practical first step.
+    Do not reinvent writing tools too early.
+    The extension should feel like a lightweight control surface for learning.
+  }
+}

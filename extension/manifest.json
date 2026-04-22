@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Incremental Reading Queue",
+  "version": "0.1.0",
+  "description": "Save pages into an interleaved incremental reading queue.",
+  "permissions": ["storage", "tabs", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Incremental Reading Queue",
+    "default_popup": "src/popup.html"
+  }
+}

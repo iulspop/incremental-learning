@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Incremental Reading Queue</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <div class="panel-header">
+          <h1>Incremental Reading</h1>
+          <p class="muted">Add this page, then return for the next due item.</p>
+        </div>
+
+        <div id="current-page" class="current-page"></div>
+        <button id="add-current-page" class="button button-primary">Add current page</button>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Next due</h2>
+          <p id="queue-summary" class="muted"></p>
+        </div>
+
+        <div id="next-item" class="next-item empty-state">Nothing queued yet.</div>
+
+        <div class="actions">
+          <button id="open-next" class="button button-primary" disabled>Open next</button>
+          <button id="snooze-next" class="button" disabled>Snooze</button>
+          <button id="done-next" class="button" disabled>Done</button>
+          <button id="delete-next" class="button button-danger" disabled>Delete</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Queue</h2>
+          <p class="muted">All queued items stay deletable here, including missing local PDFs.</p>
+        </div>
+        <ul id="queue-list" class="queue-list empty-state">
+          <li>No items yet.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
