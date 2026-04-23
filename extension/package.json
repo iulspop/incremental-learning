@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check src/popup.js && node --check src/storage.js && node --check src/reader.js",
+    "check": "node --check src/popup.js && node --check src/queue.js && node --check src/storage.js && node --check src/reader.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "npm run check"

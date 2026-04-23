@@ -17,6 +17,7 @@ const addCurrentPageButton = document.querySelector("#add-current-page");
 const queueSummaryElement = document.querySelector("#queue-summary");
 const nextItemElement = document.querySelector("#next-item");
 const queueListElement = document.querySelector("#queue-list");
+const openQueuePageButton = document.querySelector("#open-queue-page");
 const openNextButton = document.querySelector("#open-next");
 const snoozeNextButton = document.querySelector("#snooze-next");
 const doneNextButton = document.querySelector("#done-next");
@@ -34,6 +35,7 @@ async function init() {
 
 function bindEvents() {
   addCurrentPageButton.addEventListener("click", handleAddCurrentPage);
+  openQueuePageButton.addEventListener("click", handleOpenQueuePage);
   openNextButton.addEventListener("click", handleOpenNext);
   snoozeNextButton.addEventListener("click", handleSnoozeNext);
   doneNextButton.addEventListener("click", handleDoneNext);
@@ -64,6 +66,11 @@ async function handleAddCurrentPage() {
   await upsertQueueItem({ url, title: currentTab.title });
   addCurrentPageButton.textContent = "Added";
   await refreshQueue();
+}
+
+async function handleOpenQueuePage() {
+  await chrome.tabs.create({ url: chrome.runtime.getURL("src/queue.html") });
+  window.close();
 }
 
 async function handleOpenNext() {

@@ -5,9 +5,10 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = chrome.runtime.getURL("node_modules/pdf
 
 const DEFAULT_SCALE = 1.2;
 const MIN_SCALE = 0.75;
-const MAX_SCALE = 2;
+const MAX_SCALE = 4;
 const SCALE_STEP = 0.2;
 const READER_STATE_STORAGE_KEY_PREFIX = "readerState:";
+const TOOLBAR_PREFERENCE_STORAGE_KEY = "readerToolbarPinnedHidden";
 
 const toolbarHitAreaElement = document.querySelector("#toolbar-hit-area");
 const readerToolbarElement = document.querySelector("#reader-toolbar");
@@ -44,8 +45,9 @@ async function init() {
     const queueItem = await getQueueItem(pdfUrl);
     restoredReaderState = readCachedReaderState() ?? queueItem?.readerState ?? null;
     scale = clampScale(restoredReaderState?.zoom ?? DEFAULT_SCALE);
+    isToolbarPinnedHidden = readToolbarPinnedHiddenPreference();
     renderDocumentMeta(pdfUrl, queueItem?.title);
-    setToolbarHidden(false);
+    setToolbarHidden(isToolbarPinnedHidden);
     syncFullscreenButtonLabel();
     await loadPdf(pdfUrl);
   } catch (error) {
@@ -184,6 +186,7 @@ function setToolbarHidden(isHidden) {
 
 function hideToolbar() {
   isToolbarPinnedHidden = true;
+  writeToolbarPinnedHiddenPreference(true);
   setToolbarHidden(true);
 }
 
@@ -289,6 +292,22 @@ function updateMetaWithProgress() {
 
 function getReaderStateStorageKey() {
   return `${READER_STATE_STORAGE_KEY_PREFIX}${getQueueIdentity(pdfUrl ?? "")}`;
+}
+
+function readToolbarPinnedHiddenPreference() {
+  try {
+    return window.localStorage.getItem(TOOLBAR_PREFERENCE_STORAGE_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function writeToolbarPinnedHiddenPreference(isHidden) {
+  try {
+    window.localStorage.setItem(TOOLBAR_PREFERENCE_STORAGE_KEY, String(isHidden));
+  } catch {
+    // Ignore localStorage write failures.
+  }
 }
 
 function readCachedReaderState() {

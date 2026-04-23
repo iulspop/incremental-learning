@@ -1,0 +1,150 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f4ef;
+  color: #1f1f1b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f4ef;
+}
+
+.app {
+  padding: 20px;
+}
+
+.page-header {
+  margin-bottom: 16px;
+}
+
+.page-header h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.panel {
+  background: #fffdf7;
+  border: 1px solid #e7e0cf;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.queue-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.queue-table th,
+.queue-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee7d8;
+  text-align: left;
+  font-size: 13px;
+  vertical-align: top;
+}
+
+.queue-table th {
+  background: #faf6ea;
+  color: #6b6557;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.queue-table tbody tr {
+  cursor: pointer;
+}
+
+.queue-table tbody tr:hover {
+  background: #fcf9f0;
+}
+
+.queue-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.col-due {
+  width: 110px;
+}
+
+.col-title {
+  width: 36%;
+}
+
+.col-source {
+  width: 28%;
+}
+
+.col-count {
+  width: 72px;
+}
+
+.col-actions {
+  width: 150px;
+}
+
+.title-cell {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.source-cell {
+  color: #6b6557;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.muted {
+  color: #6b6557;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+}
+
+.button {
+  appearance: none;
+  border: 1px solid #d6cfbb;
+  background: #f8f5ea;
+  color: #1f1f1b;
+  border-radius: 10px;
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #f0ebda;
+}
+
+.button-danger {
+  background: #8f2d2d;
+  border-color: #8f2d2d;
+  color: white;
+}
+
+.button-danger:hover {
+  background: #782626;
+}
+
+.empty-state {
+  color: #6b6557;
+}

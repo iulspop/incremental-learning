@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Incremental Reading Queue</title>
+    <link rel="stylesheet" href="./queue.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="page-header">
+        <div>
+          <h1>Full queue</h1>
+          <p id="queue-summary" class="muted">Loading…</p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="table-wrap">
+          <table class="queue-table">
+            <thead>
+              <tr>
+                <th>Due</th>
+                <th>Title</th>
+                <th>Source</th>
+                <th>Visits</th>
+                <th>Snoozes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="queue-table-body">
+              <tr>
+                <td colspan="6" class="empty-state">No items yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./queue.js"></script>
+  </body>
+</html>
